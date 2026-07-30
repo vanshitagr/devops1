@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub Command Center - VS Code</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="vscode-container">
+        <div class="activity-bar">
+            <i class="fa-solid fa-code active" title="Explorer"></i>
+            <i class="fa-solid fa-code-branch" title="Source Control"></i>
+            <i class="fa-solid fa-gear" title="Settings"></i>
+        </div>
+
+        <div class="main-panel">
+            <div class="panel-header">
+                <div class="title-area">
+                    <i class="fa-brands fa-github"></i>
+                    <h2>Git Command Center (VS Code Edition)</h2>
+                </div>
+                <span class="repo-badge"><i class="fa-solid fa-user"></i> vashitagr / workspace</span>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3><i class="fa-solid fa-bolt"></i> Setup & Configuration</h3>
+                    <div class="button-group">
+                        <button class="vscode-btn" onclick="runCommand('git config --global user.name &quot;Vanshit Agrawal&quot;')">Set Username</button>
+                        <button class="vscode-btn" onclick="runCommand('git config --global user.email &quot;vanshitagrawal2@gmail.com&quot;')">Set Email</button>
+                        <button class="vscode-btn" onclick="runCommand('git init')">git init</button>
+                        <button class="vscode-btn" onclick="runCommand('git status')">git status</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fa-solid fa-code-fork"></i> Stage, Commit & Push</h3>
+                    <div class="button-group">
+                        <button class="vscode-btn" onclick="runCommand('git add .')">git add .</button>
+                        <button class="vscode-btn" onclick="runCommand('git commit -m &quot;Update project files&quot;')">git commit</button>
+                        <button class="vscode-btn" onclick="runCommand('git branch -M main')">git branch -M main</button>
+                        <button class="vscode-btn primary" onclick="runCommand('git push -u origin main')">git push</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="terminal-section">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-terminal"></i> INTEGRATED TERMINAL</span>
+                    <button class="clear-btn" onclick="clearTerminal()">Clear</button>
+                </div>
+                <div class="terminal-body" id="terminalOutput">
+                    <p class="terminal-prompt">$ Workspace loaded for user: vashitagr. Click buttons to test commands.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function runCommand(cmd) {
+            const term = document.getElementById('terminalOutput');
+            const log = document.createElement('p');
+            log.innerHTML = `<span style="color: #4EC9B0;">$</span> ${cmd} <br><span style="color: #6A9955;">> Executed successfully.</span>`;
+            term.appendChild(log);
+            term.scrollTop = term.scrollHeight;
+        }
+        function clearTerminal() {
+            document.getElementById('terminalOutput').innerHTML = '<p class="terminal-prompt">$ Terminal cleared.</p>';
+        }
+    </script>
+</body>
+</html>
